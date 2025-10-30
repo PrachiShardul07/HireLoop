@@ -1,0 +1,55 @@
+POST http://localhost:9090/register HTTP/1.1
+Content-Type: application/json
+
+{
+  "username": "testUser",
+  "password": "84199",
+  "email": "sourabh@example.com",
+  "name": "SPrachi"
+}
+
+###
+
+POST http://localhost:9090/login HTTP/1.1
+Content-Type: application/json
+
+{
+  "email": "sourabh@example.com",
+  "password": "84199"
+}
+
+###
+
+GET http://localhost:9090/get_user_and_profile
+Content-Type: application/json
+
+{
+  "token":  "f0ca75ac7d30b8dc02e2a02b6403e4a4c823e158fa91ff4bb7ff2b1c0d3d5a73"
+}
+
+###
+POST http://localhost:9090/update_profile_data
+Content-Type: application/json
+
+{
+  "token": "f0ca75ac7d30b8dc02e2a02b6403e4a4c823e158fa91ff4bb7ff2b1c0d3d5a73",
+  "bio": "Passionate developer",
+  "currentPost": "Developer",
+  "pastWork": [
+    {
+      "company": "Microsoft",
+      "position": "Developer",
+      "years": "1+"
+    }
+  ],
+  "education": [
+    {
+      "school": "SCOE",
+      "degree": "BE",
+      "fieldOfStudy": "2022-2025"
+    }
+  ]
+}
+
+###
+GET http://localhost:9090/get_all_users
